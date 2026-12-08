@@ -12,9 +12,9 @@ export const COMICS: Comic[] = STORY_SEQUENCE_IDS.map((id, index) => {
   const slideNumber = index + 1;
   return {
     id,
-    slug: `slide-${slideNumber}`,
+    slug: `heartbeat${slideNumber}`,
     chapterNumber: slideNumber,
-    title: `Slide ${slideNumber}`,
+    title: `heartbeat${slideNumber}`,
     synopsis: asset.story,
     tagline: asset.tagline,
     status: 'available' as const,
