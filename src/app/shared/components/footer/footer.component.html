@@ -1,0 +1,53 @@
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img
+        src="assets/images/brand/revengeer77-logo.jpeg"
+        alt="REVENGEER77"
+        width="280"
+        height="100"
+      />
+      <p>
+        An original post-apocalyptic superhero comic universe where heroes rise from the ashes
+        of destruction.
+      </p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      @for (item of items; track item.fragment) {
+        <button type="button" (click)="navigateTo(item.fragment)">{{ item.label }}</button>
+      }
+    </nav>
+
+    <div class="footer__social">
+      @for (link of config.socialLinks; track link.url) {
+        @if (link.enabled) {
+          <a
+            [href]="link.url"
+            [attr.aria-label]="link.label"
+            [attr.title]="link.label"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @switch (link.icon) {
+              @case ('instagram') { <svg lucideAtSign [size]="18"></svg> }
+              @case ('twitter') { <svg lucideShare2 [size]="18"></svg> }
+              @case ('youtube') { <svg lucideGlobe [size]="18"></svg> }
+              @case ('mail') { <svg lucideMail [size]="18"></svg> }
+              @default { <svg lucideGlobe [size]="18"></svg> }
+            }
+            <span>{{ link.label }}</span>
+          </a>
+        }
+      }
+      @if (!hasSocialLinks) {
+        <p class="footer__social-note">Social links coming soon</p>
+      }
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p class="footer__tagline">{{ config.footerTagline }}</p>
+    <p class="footer__copy">&copy; {{ year }} {{ config.brandName }}. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,32 @@
+<article
+  class="comic-card"
+  [class.comic-card--featured]="featured"
+>
+  <a class="comic-card__link" [routerLink]="['/comics', comic.slug]" [attr.aria-label]="'Open ' + comic.title">
+    <div class="comic-card__cover">
+      <img
+        [src]="comic.coverImage"
+        [alt]="comic.title"
+        loading="lazy"
+        width="700"
+        height="1000"
+      />
+      <div class="comic-card__overlay">
+        <span class="comic-card__chapter">Slide {{ comic.chapterNumber }}</span>
+        <span class="comic-card__status">{{ statusLabel(comic.status) }}</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="comic-card__body">
+    <h3 class="comic-card__title">{{ comic.title }}</h3>
+    @if (comic.tagline) {
+      <p class="comic-card__tagline">{{ comic.tagline }}</p>
+    }
+    <a class="btn btn--ghost comic-card__cta" [routerLink]="['/comics', comic.slug]">
+      <svg lucideBookOpen [size]="18"></svg>
+      View Slide
+      <svg lucideArrowRight [size]="18"></svg>
+    </a>
+  </div>
+</article>

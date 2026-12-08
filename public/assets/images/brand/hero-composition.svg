@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="REVENGERS hero composition placeholder">
+  <defs>
+    <radialGradient id="hg" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#8B45E8" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#5120A8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090811" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#090811"/>
+  <rect width="1600" height="1000" fill="url(#hg)"/>
+  <g opacity="0.85">
+    <path d="M480 280 C410 280 360 360 370 470 C380 580 420 660 450 780 L510 780 C480 640 450 560 440 470 C430 380 450 300 480 280 Z" fill="#0d0a16" stroke="#B66CFF" stroke-width="3"/>
+    <ellipse cx="460" cy="250" rx="48" ry="58" fill="#12101c" stroke="#B66CFF" stroke-width="2"/>
+    <path d="M800 220 C720 220 660 320 675 450 C690 580 740 680 780 860 L860 860 C820 680 770 580 755 450 C740 320 760 240 800 220 Z" fill="#0d0a16" stroke="#8B45E8" stroke-width="3"/>
+    <ellipse cx="800" cy="190" rx="55" ry="66" fill="#12101c" stroke="#8B45E8" stroke-width="2"/>
+    <path d="M1120 300 C1050 300 1000 380 1010 490 C1020 600 1060 680 1090 800 L1150 800 C1120 660 1090 580 1080 490 C1070 400 1090 320 1120 300 Z" fill="#0d0a16" stroke="#6EC8FF" stroke-width="3"/>
+    <ellipse cx="1100" cy="270" rx="48" ry="58" fill="#12101c" stroke="#6EC8FF" stroke-width="2"/>
+  </g>
+  <text x="800" y="940" text-anchor="middle" fill="#9A93B0" font-family="Arial, sans-serif" font-size="20" letter-spacing="4">GROUP COMPOSITION PLACEHOLDER — REPLACE WITH OFFICIAL ART</text>
+</svg>

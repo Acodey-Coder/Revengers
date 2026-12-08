@@ -1,0 +1,35 @@
+<article
+  class="char-card"
+  [class.char-card--lead]="variant === 'lead'"
+  [style.--accent]="character.accentColor || '#8B45E8'"
+>
+  <div class="char-card__art">
+    <img
+      [src]="character.image"
+      [alt]="character.name + ' illustration'"
+      loading="lazy"
+      width="600"
+      height="900"
+    />
+    @if (character.artworkStatus === 'placeholder') {
+      <span class="char-card__badge">Artwork Pending</span>
+    }
+    <div class="char-card__frame" aria-hidden="true"></div>
+  </div>
+
+  <div class="char-card__body">
+    <p class="char-card__meta">{{ categoryLabel(character.category) }}</p>
+    <h3 class="char-card__name">{{ character.name }}</h3>
+    @if (character.aka) {
+      <p class="char-card__aka">Also known as {{ character.aka }}</p>
+    }
+    @if (character.power) {
+      <p class="char-card__power">{{ character.power }}</p>
+    }
+    <p class="char-card__intro">{{ character.shortIntro }}</p>
+    <a class="btn btn--ghost char-card__cta" [routerLink]="['/characters', character.slug]">
+      View {{ variant === 'lead' ? 'Character' : 'Profile' }}
+      <svg lucideArrowRight [size]="18"></svg>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,53 @@
+<section class="profile" aria-labelledby="profile-title">
+  <app-animated-background intensity="medium" />
+
+  <div class="profile__inner u-container">
+    <a class="profile__back" routerLink="/" fragment="characters">
+      <svg lucideArrowLeft [size]="18"></svg>
+      Back to Characters
+    </a>
+
+    @if (character(); as c) {
+      <div class="profile__layout">
+        <div class="profile__art" [style.--accent]="c.accentColor || '#8B45E8'">
+          <img [src]="c.image" [alt]="c.name + ' artwork'" width="600" height="900" />
+          @if (c.artworkStatus === 'placeholder') {
+            <span class="profile__badge">Artwork Placeholder</span>
+          }
+        </div>
+
+        <div class="profile__content">
+          <p class="profile__meta">{{ categoryLabel(c.category) }}</p>
+          <h1 id="profile-title">{{ c.name }}</h1>
+          @if (c.aka) {
+            <p class="profile__aka">Also known as {{ c.aka }}</p>
+          }
+          @if (c.power) {
+            <p class="profile__power">{{ c.power }}</p>
+          }
+          @if (c.powers?.length) {
+            <ul class="profile__powers">
+              @for (power of c.powers; track power) {
+                <li>{{ power }}</li>
+              }
+            </ul>
+          }
+          <p class="profile__intro">{{ c.shortIntro }}</p>
+          @if (c.bio) {
+            <p class="profile__bio">{{ c.bio }}</p>
+          } @else {
+            <p class="profile__note">
+              Full biography details will appear here once officially confirmed.
+            </p>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="profile__missing">
+        <h1 id="profile-title">Character Not Found</h1>
+        <p>This character is not part of the current REVENGERS roster data.</p>
+        <a class="btn btn--primary" routerLink="/" fragment="characters">Return to Gallery</a>
+      </div>
+    }
+  </div>
+</section>

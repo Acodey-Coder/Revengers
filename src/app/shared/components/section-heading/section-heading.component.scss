@@ -1,0 +1,48 @@
+.section-heading {
+  max-width: 48rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+
+  &--center {
+    margin-inline: auto;
+    text-align: center;
+
+    .section-heading__rule {
+      margin-inline: auto;
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-neon);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    color: var(--color-accent);
+    text-wrap: balance;
+  }
+
+  &__subtitle {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.7;
+    max-width: 40rem;
+  }
+
+  &--center &__subtitle {
+    margin-inline: auto;
+  }
+
+  &__rule {
+    display: block;
+    width: 4.5rem;
+    height: 3px;
+    margin-top: 1.35rem;
+    background: linear-gradient(90deg, var(--color-secondary), transparent);
+  }
+}

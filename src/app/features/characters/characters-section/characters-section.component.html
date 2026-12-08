@@ -1,0 +1,33 @@
+<section id="characters" class="characters u-section" aria-labelledby="characters-title">
+  <div class="u-container">
+    <app-section-heading
+      eyebrow="Character Universe"
+      title="The Heroes. The Villains. The Legends."
+      subtitle="Explore the known roster of the REVENGERS universe."
+      align="center"
+    />
+
+    <div class="characters__filters" role="tablist" aria-label="Character filters" appReveal>
+      @for (filter of filters; track filter.id) {
+        <button
+          type="button"
+          role="tab"
+          class="characters__filter"
+          [class.is-active]="activeFilter() === filter.id"
+          [attr.aria-selected]="activeFilter() === filter.id"
+          (click)="setFilter(filter.id)"
+        >
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    <div class="characters__grid" appReveal>
+      @for (character of characters(); track character.id) {
+        <app-character-card [character]="character" />
+      } @empty {
+        <p class="characters__empty">No characters in this category yet.</p>
+      }
+    </div>
+  </div>
+</section>

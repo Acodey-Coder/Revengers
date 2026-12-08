@@ -1,0 +1,48 @@
+<header class="nav" [class.nav--solid]="scrolled() || menuOpen()">
+  <div class="nav__inner">
+    <a class="nav__brand" routerLink="/" fragment="home" (click)="closeMenu()" aria-label="REVENGERS home">
+      <img
+        src="assets/images/brand/revengeer77-logo.jpeg"
+        alt="REVENGEER77"
+        width="220"
+        height="80"
+      />
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      @for (item of items; track item.fragment) {
+        <button type="button" class="nav__link" (click)="navigateTo(item.fragment)">
+          {{ item.label }}
+        </button>
+      }
+    </nav>
+
+    <button
+      type="button"
+      class="nav__toggle"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-nav"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      @if (menuOpen()) {
+        <svg lucideX [size]="24"></svg>
+      } @else {
+        <svg lucideMenu [size]="24"></svg>
+      }
+    </button>
+  </div>
+
+  <div
+    id="mobile-nav"
+    class="nav__mobile"
+    [class.nav__mobile--open]="menuOpen()"
+    [attr.aria-hidden]="!menuOpen()"
+  >
+    @for (item of items; track item.fragment) {
+      <button type="button" class="nav__mobile-link" (click)="navigateTo(item.fragment)">
+        {{ item.label }}
+      </button>
+    }
+  </div>
+</header>

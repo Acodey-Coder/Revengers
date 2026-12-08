@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="SILAS artwork placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171521"/>
+      <stop offset="55%" stop-color="#120d1f"/>
+      <stop offset="100%" stop-color="#090811"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#7A5CFF" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#7A5CFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#090811" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#7A5CFF" opacity="0.18"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#glow)"/>
+  <rect width="600" height="900" fill="url(#halftone)" opacity="0.45"/>
+  <path d="M300 170 C230 170 180 250 190 360 C198 450 230 520 260 610 C275 655 285 720 300 780 C315 720 325 655 340 610 C370 520 402 450 410 360 C420 250 370 170 300 170 Z" fill="#0d0a16" stroke="#7A5CFF" stroke-width="3" opacity="0.95"/>
+  <ellipse cx="300" cy="210" rx="58" ry="70" fill="#12101c" stroke="#7A5CFF" stroke-width="2.5"/>
+  <path d="M220 390 L160 760 L440 760 L380 390 Z" fill="#0f0c18" opacity="0.55"/>
+  <rect x="24" y="24" width="552" height="852" fill="none" stroke="#7A5CFF" stroke-width="3" opacity="0.55"/>
+  <rect x="36" y="36" width="528" height="828" fill="none" stroke="#F5F3FA" stroke-width="1" opacity="0.18"/>
+  <text x="300" y="820" text-anchor="middle" fill="#F5F3FA" font-family="Arial Black, Impact, sans-serif" font-size="36" letter-spacing="4">SILAS</text>
+  <text x="300" y="855" text-anchor="middle" fill="#7A5CFF" font-family="Arial, sans-serif" font-size="14" letter-spacing="3">ARTWORK PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,112 @@
+.commission {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(139, 69, 232, 0.28), transparent 45%),
+    var(--color-bg);
+
+  &__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 3rem;
+  }
+
+  &__lead {
+    margin-top: -1rem;
+    margin-bottom: 0.85rem;
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    color: var(--color-accent);
+  }
+
+  &__text {
+    max-width: 34rem;
+    color: var(--color-muted);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+
+  &__cta-text {
+    max-width: 34rem;
+    color: var(--color-accent);
+    line-height: 1.7;
+    font-size: clamp(1.05rem, 2vw, 1.15rem);
+
+    a {
+      color: var(--color-neon);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      transition: color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--color-accent);
+      }
+    }
+  }
+
+  &__stage {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    min-height: 420px;
+  }
+
+  &__frame {
+    margin: 0;
+    border: 2px solid rgba(245, 243, 250, 0.16);
+    background: var(--color-surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-deep);
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      min-height: 260px;
+      background: #090811;
+    }
+
+    figcaption {
+      position: absolute;
+      left: 0.8rem;
+      bottom: 0.7rem;
+      padding: 0.3rem 0.55rem;
+      background: rgba(9, 8, 17, 0.8);
+      color: var(--color-neon);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    &--before {
+      width: min(70%, 280px);
+      transform: rotate(-4deg);
+    }
+
+    &--after {
+      width: min(78%, 320px);
+      margin-left: auto;
+      margin-top: -4rem;
+      transform: rotate(3deg);
+      border-color: rgba(182, 108, 255, 0.5);
+      box-shadow: var(--shadow-glow), var(--shadow-deep);
+    }
+  }
+
+  &__burst {
+    position: absolute;
+    inset: 20% 15%;
+    background: radial-gradient(circle, rgba(182, 108, 255, 0.28), transparent 70%);
+    filter: blur(20px);
+    z-index: -1;
+  }
+}
+
+@media (min-width: 980px) {
+  .commission__inner {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+  }
+}

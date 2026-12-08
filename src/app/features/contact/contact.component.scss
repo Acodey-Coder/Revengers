@@ -1,0 +1,118 @@
+.contact {
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(81, 32, 168, 0.2), transparent 40%),
+    var(--color-bg);
+  border-top: 1px solid var(--color-border);
+
+  &__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  &__meta {
+    margin-top: -0.5rem;
+    display: grid;
+    gap: 0.85rem;
+
+    p:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--color-accent);
+    }
+  }
+
+  &__social {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  &__social-label {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  &__social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: fit-content;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-neon);
+    }
+  }
+
+  &__form-wrap {
+    padding: 1.5rem;
+    background: rgba(23, 21, 33, 0.75);
+    border: 1px solid rgba(245, 243, 250, 0.08);
+    box-shadow: var(--shadow-deep);
+  }
+
+  &__form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+
+    span {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    em {
+      color: var(--color-danger);
+      font-style: normal;
+      font-size: 0.82rem;
+    }
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.85rem 0.95rem;
+    background: rgba(9, 8, 17, 0.75);
+    border: 1px solid rgba(245, 243, 250, 0.14);
+    color: var(--color-accent);
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-neon);
+      box-shadow: 0 0 0 3px rgba(182, 108, 255, 0.2);
+    }
+  }
+
+  &__ready {
+    padding: 1rem 0;
+
+    h3 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      color: var(--color-muted);
+      line-height: 1.7;
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .contact__inner {
+    grid-template-columns: 1fr 1.05fr;
+    align-items: start;
+  }
+}

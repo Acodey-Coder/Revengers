@@ -1,0 +1,19 @@
+<div
+  class="fx"
+  [class.fx--low]="intensity === 'low'"
+  [class.fx--high]="intensity === 'high'"
+  aria-hidden="true"
+>
+  <div class="fx__glow fx__glow--a"></div>
+  <div class="fx__glow fx__glow--b"></div>
+  <div class="fx__haze"></div>
+  <div class="fx__halftone"></div>
+  <div class="fx__grain"></div>
+  @if (particles) {
+    <div class="fx__particles">
+      @for (p of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; track p) {
+        <span [style.--i]="p"></span>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,57 @@
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <img
+      src="assets/revengers/comics/into-tomorrow.png"
+      alt=""
+      width="1600"
+      height="1000"
+      fetchpriority="high"
+    />
+  </div>
+  <app-animated-background intensity="medium" />
+
+  <div class="hero__atmosphere" aria-hidden="true">
+    <div class="hero__art">
+      <img
+        src="assets/revengers/comics/triumphant-heroes.png"
+        alt=""
+        width="1024"
+        height="1024"
+      />
+    </div>
+    <div class="hero__ink"></div>
+  </div>
+
+  <div class="hero__content">
+    <p class="hero__eyebrow">Official Comic Universe</p>
+    <h1 id="hero-title" class="hero__title">
+      <img
+        class="hero__logo"
+        src="assets/images/brand/revengeer77-logo.jpeg"
+        alt="REVENGEER77"
+        width="720"
+        height="260"
+      />
+      <span class="sr-only">REVENGERS</span>
+    </h1>
+    <p class="hero__sub">THE WORLD IS BROKEN. THE FIGHT IS NOT OVER.</p>
+    <p class="hero__support">
+      A universe where heroes rise from the ashes of destruction, face unimaginable threats,
+      and fight to rebuild humanity.
+    </p>
+
+    <div class="hero__actions">
+      <button type="button" class="btn btn--primary" (click)="goTo('universe')">
+        Explore the Universe
+      </button>
+      <button type="button" class="btn btn--ghost" (click)="goTo('leads')">
+        Meet the Revengers
+      </button>
+    </div>
+  </div>
+
+  <button type="button" class="hero__scroll" (click)="goTo('universe')" aria-label="Scroll to universe">
+    <span>Scroll</span>
+    <svg lucideChevronDown [size]="20"></svg>
+  </button>
+</section>

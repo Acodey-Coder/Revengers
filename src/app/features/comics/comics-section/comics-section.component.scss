@@ -1,0 +1,107 @@
+.comics {
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(81, 32, 168, 0.2), transparent 40%),
+    var(--color-bg);
+  overflow: hidden;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+
+  &__marquee {
+    margin-top: 2rem;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    gap: 1.25rem;
+    padding-inline: var(--section-pad-x);
+    animation: comicsMarquee 90s linear infinite;
+    will-change: transform;
+  }
+
+  &__marquee--paused .comics__track {
+    animation-play-state: paused;
+  }
+
+  &__slide {
+    flex: 0 0 auto;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+
+    &:focus-visible .comics__box {
+      border-color: rgba(182, 108, 255, 0.75);
+      box-shadow: var(--shadow-glow), var(--shadow-deep);
+      outline: 2px solid var(--color-neon);
+      outline-offset: 3px;
+    }
+  }
+
+  &__box {
+    --slide-size: clamp(220px, 28vw, 300px);
+    position: relative;
+    width: var(--slide-size);
+    height: var(--slide-size);
+    overflow: hidden;
+    background: #090811;
+    border: 2px solid rgba(245, 243, 250, 0.14);
+    box-shadow: var(--shadow-deep);
+    transition:
+      border-color var(--transition-base),
+      box-shadow var(--transition-base),
+      transform var(--transition-base);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+      border-color: rgba(182, 108, 255, 0.55);
+      box-shadow: var(--shadow-glow), var(--shadow-deep);
+    }
+  }
+
+  &__label {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0.85rem 1rem;
+    background: linear-gradient(180deg, transparent, rgba(9, 8, 17, 0.94));
+    color: var(--color-neon);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes comicsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comics__track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+    justify-content: center;
+  }
+
+  .comics__marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

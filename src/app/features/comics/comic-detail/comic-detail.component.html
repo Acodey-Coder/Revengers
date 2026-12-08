@@ -1,0 +1,127 @@
+<section class="detail" aria-labelledby="detail-title">
+  <app-animated-background intensity="medium" />
+
+  <div class="detail__inner u-container">
+    <a class="detail__back" routerLink="/" fragment="comics">
+      <svg lucideArrowLeft [size]="18"></svg>
+      Back to Comics
+    </a>
+
+    @if (comic(); as c) {
+      <div class="detail__layout">
+        <button
+          type="button"
+          class="detail__cover"
+          (click)="openModal()"
+          [attr.aria-label]="'Open ' + c.title + ' in fullscreen view'"
+        >
+          <img
+            [src]="c.coverImage"
+            [alt]="c.title"
+            width="1200"
+            height="1600"
+          />
+          <span class="detail__zoom-hint">
+            <svg lucideExpand [size]="18"></svg>
+            Open image
+          </span>
+        </button>
+
+        <div class="detail__content">
+          <p class="detail__chapter">Slide {{ c.chapterNumber }}</p>
+          <h1 id="detail-title">{{ c.title }}</h1>
+          @if (c.tagline) {
+            <p class="detail__tagline">{{ c.tagline }}</p>
+          }
+          <p class="detail__status">{{ statusLabel(c.status) }}</p>
+          <p class="detail__synopsis">{{ c.synopsis }}</p>
+
+          <div class="detail__nav">
+            @if (neighbors().previous; as prev) {
+              <a class="detail__nav-btn" [routerLink]="['/comics', prev.slug]">
+                <svg lucideChevronLeft [size]="22"></svg>
+                <span>{{ prev.title }}</span>
+              </a>
+            } @else {
+              <span class="detail__nav-btn detail__nav-btn--disabled" aria-hidden="true">
+                <svg lucideChevronLeft [size]="22"></svg>
+                <span>Previous</span>
+              </span>
+            }
+
+            @if (neighbors().next; as next) {
+              <a class="detail__nav-btn detail__nav-btn--next" [routerLink]="['/comics', next.slug]">
+                <span>{{ next.title }}</span>
+                <svg lucideChevronRight [size]="22"></svg>
+              </a>
+            } @else {
+              <span class="detail__nav-btn detail__nav-btn--next detail__nav-btn--disabled" aria-hidden="true">
+                <span>Next</span>
+                <svg lucideChevronRight [size]="22"></svg>
+              </span>
+            }
+          </div>
+
+          <div class="detail__reader">
+            <button
+              type="button"
+              class="detail__fullpage"
+              (click)="openModal()"
+              [attr.aria-label]="'Open ' + c.title + ' in fullscreen view'"
+            >
+              <img [src]="c.coverImage" [alt]="c.title + ' — full slide'" />
+              <span class="detail__fullpage-caption">
+                Click to open larger view
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      @if (modalOpen()) {
+        <div
+          class="detail__modal"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="c.title + ' enlarged view'"
+        >
+          <button
+            type="button"
+            class="detail__modal-backdrop"
+            aria-label="Close image viewer"
+            (click)="closeModal()"
+          ></button>
+
+          <div class="detail__modal-panel">
+            <header class="detail__modal-head">
+              <p>{{ c.title }}</p>
+              <button
+                type="button"
+                class="detail__modal-close"
+                aria-label="Close"
+                (click)="closeModal()"
+              >
+                <svg lucideX [size]="22"></svg>
+              </button>
+            </header>
+
+            <div class="detail__modal-frame">
+              <img
+                [src]="c.coverImage"
+                [alt]="c.title"
+                width="1600"
+                height="1600"
+              />
+            </div>
+          </div>
+        </div>
+      }
+    } @else {
+      <div class="detail__missing">
+        <h1 id="detail-title">Slide Not Found</h1>
+        <p>This slide is not in the current story sequence.</p>
+        <a class="btn btn--primary" routerLink="/" fragment="comics">Return to Story</a>
+      </div>
+    }
+  </div>
+</section>

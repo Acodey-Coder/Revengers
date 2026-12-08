@@ -1,0 +1,40 @@
+<section id="comics" class="comics u-section" aria-labelledby="comics-title">
+  <div class="u-container">
+    <app-section-heading
+      eyebrow="Explore the Comics"
+      title="Enter the Story"
+      subtitle="Story slides from the REVENGERS comic universe — running in sequence."
+    />
+  </div>
+
+  <div
+    class="comics__marquee"
+    appReveal
+    [class.comics__marquee--paused]="paused()"
+    (mouseenter)="paused.set(true)"
+    (mouseleave)="paused.set(false)"
+    (focusin)="paused.set(true)"
+    (focusout)="paused.set(false)"
+  >
+    <div class="comics__track" aria-label="Story slides">
+      @for (comic of loopSlides; track trackSlide($index, comic)) {
+        <a
+          class="comics__slide"
+          [routerLink]="['/comics', comic.slug]"
+          [attr.aria-label]="comic.title"
+        >
+          <div class="comics__box">
+            <img
+              [src]="comic.coverImage"
+              [alt]="comic.title"
+              loading="lazy"
+              width="480"
+              height="480"
+            />
+            <span class="comics__label">{{ comic.title }}</span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 1000" role="img" aria-label="Chapter 03 cover placeholder">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1850"/>
+      <stop offset="50%" stop-color="#120d1f"/>
+      <stop offset="100%" stop-color="#090811"/>
+    </linearGradient>
+    <radialGradient id="cg" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#8B45E8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#090811" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="700" height="1000" fill="url(#cbg)"/>
+  <rect width="700" height="1000" fill="url(#cg)"/>
+  <rect x="28" y="28" width="644" height="944" fill="none" stroke="#B66CFF" stroke-width="4"/>
+  <rect x="44" y="44" width="612" height="912" fill="none" stroke="#F5F3FA" stroke-width="1" opacity="0.25"/>
+  <text x="350" y="160" text-anchor="middle" fill="#B66CFF" font-family="Arial Black, Impact, sans-serif" font-size="28" letter-spacing="8">REVENGERS</text>
+  <text x="350" y="480" text-anchor="middle" fill="#F5F3FA" font-family="Arial Black, Impact, sans-serif" font-size="120">03</text>
+  <text x="350" y="560" text-anchor="middle" fill="#9A93B0" font-family="Arial, sans-serif" font-size="22" letter-spacing="4">CHAPTER COVER</text>
+  <text x="350" y="900" text-anchor="middle" fill="#8B45E8" font-family="Arial, sans-serif" font-size="16" letter-spacing="3">ARTWORK PLACEHOLDER</text>
+</svg>
